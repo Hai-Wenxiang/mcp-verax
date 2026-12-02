@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "entries_pulled": 300,
-  "npm_packaged": 39,
+  "npm_packaged": 40,
   "crate_packaged": 0,
   "pypi_packaged": 2,
   "scanned": 13,
@@ -71,10 +71,10 @@
     },
     {
       "name": "ai.2kw/mcp-server",
-      "package": "@2kw/ai-mcp-server@8.0.3",
+      "package": "@2kw/ai-mcp-server@8.5.3",
       "registry": "npm",
-      "score": 61,
-      "files": 75,
+      "score": 51,
+      "files": 77,
       "findings": [
         {
           "RuleID": "VX-SEC-001",
@@ -102,6 +102,15 @@
           "Line": 64,
           "Snippet": "const bare = /^agent\\/(.+)$/.exec(ref);",
           "Why": "command string is constructed, not a literal — injection surface"
+        },
+        {
+          "RuleID": "VX-SEC-002",
+          "Title": "filesystem write to non-literal path",
+          "Severity": "high",
+          "File": "dist/tools/batches.js",
+          "Line": 77,
+          "Snippet": "await writeFile(savePath, bytes);",
+          "Why": "no containment check in this file — a crafted path can escape the workspace"
         },
         {
           "RuleID": "VX-SEC-008",
