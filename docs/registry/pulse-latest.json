@@ -1,10 +1,10 @@
 {
   "date": "2026-12-26",
   "entries_pulled": 300,
-  "npm_packaged": 38,
+  "npm_packaged": 31,
   "crate_packaged": 0,
-  "pypi_packaged": 3,
-  "scanned": 13,
+  "pypi_packaged": 2,
+  "scanned": 11,
   "rows": [
     {
       "name": "agency.extremely/agency",
@@ -644,24 +644,6 @@
       ]
     },
     {
-      "name": "ai.agent-bev/bev-door",
-      "package": "@agent-bev/mcp-server@0.2.6",
-      "registry": "npm",
-      "score": 96,
-      "files": 2,
-      "findings": [
-        {
-          "RuleID": "VX-SEC-008",
-          "Title": "outbound request to non-literal URL without allowlist",
-          "Severity": "medium",
-          "File": "bin/agent-bev-mcp.js",
-          "Line": 18,
-          "Snippet": "const res = await fetch(URL, { method: \"POST\", headers: { \"content-type\": \"application/json\", accept: \"application/json, text/event-stream\", \"user-agent\": UA }, body: JSON.stringify(msg) });",
-          "Why": "tool-controlled URLs can target internal services (SSRF) unless destinations are constrained"
-        }
-      ]
-    },
-    {
       "name": "agency.shipmate/shipready-mcp",
       "package": "pypi:shipready-mcp@0.1.0",
       "registry": "pypi",
@@ -766,33 +748,6 @@
           "Line": 47,
           "Snippet": "`+s.text,this.inlineQueue.pop(),this.inlineQueue.at(-1).src=r.text):t.push(s);continue}if(e){let r=\"Infinite loop on byte: \"+e.charCodeAt(0);if(this.options.silent){console.error(r);break}else throw new Error(r)}}return this.state.top=!0,t}inline(e,t=[]){return this.inlineQueue.push({src:e,tokens:t}),t}inlineTokens(e,t=[]){let n=e,s=null;if(this.tokens.links){let o=Object.keys(this.tokens.links);if(o.length\u003e0)for(;(s=this.tokenizer.rules.inline.reflinkSearch.exec(n))!=null;)o.includes(s[0].slice(s[0].lastIndexOf(\"[\")+1,-1))\u0026\u0026(n=n.slice(0,s.index)+\"[\"+\"a\".repeat(s[0].length-2)+\"]\"+n.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex))}for(;(s=this.tokenizer.rules.inline.anyPunctuation.exec(n))!=null;)n=n.slice(0,s.index)+\"++\"+n.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);for(;(s=this.tokenizer.rules.inline.blockSkip.exec(n))!=null;)n=n.slice(0,s.index)+\"[\"+\"a\".repeat(s[0].length-2)+\"]\"+n.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);let i=!1,r=\"\";for(;e;){i||(r=\"\"),i=!1;let o;if(this.options.extensions?.inline?.some(c=\u003e(o=c.call({lexer:this},e,t))?(e=e.substring(o.raw.length),t.push(o),!0):!1))continue;if(o=this.tokenizer.escape(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.tag(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.link(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.reflink(e,this.tokens.links)){e=e.substring(o.raw.length);let c=t.at(-1);o.type===\"text\"\u0026\u0026c?.type===\"text\"?(c.raw+=o.raw,c.text+=o.text):t.push(o);continue}if(o=this.tokenizer.emStrong(e,n,r)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.codespan(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.br(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.del(e)){e=e.substring(o.raw.length),t.push(o);continue}if(o=this.tokenizer.autolink(e)){e=e.substring(o.raw.length),t.push(o);continue}if(!this.state.inLink\u0026\u0026(o=this.tokenizer.url(e))){e=e.substring(o.raw.length),t.push(o);continue}let a=e;if(this.options.extensions?.startInline){let c=1/0,p=e.slice(1),u;this.options.extensions.startInline.forEach(d=\u003e{u=d.call({lexer:this},p),typeof u==\"number\"\u0026\u0026u\u003e=0\u0026\u0026(c=Math.min(c,u))}),c\u003c1/0\u0026\u0026c\u003e=0\u0026\u0026(a=e.substring(0,c+1))}if(o=this.tokenizer.inlineText(a)){e=e.substring(o.raw.length),o.raw.slice(-1)!==\"_\"\u0026\u0026(r=o.raw.slice(-1)),i=!0;let c=t.at(-1);c?.type===\"text\"?(c.raw+=o.raw,c.text+=o.text):t.push(o);continue}if(e){let c=\"Infinite loop on byte: \"+e.charCodeAt(0);if(this.options.silent){console.error(c);break}else throw new Error(c)}}return t}};var $=class{options;parser;constructor(e){this.options=e||w}space(e){return\"\"}code({text:e,lang:t,escaped:n}){let s=(t||\"\").match(m.notSpaceStart)?.[0],i=e.replace(m.endingNewline,\"\")+`",
           "Why": "command string is constructed, not a literal — injection surface"
-        }
-      ]
-    },
-    {
-      "name": "ai.agami/agami-core",
-      "package": "pypi:agami-core@0.10.0",
-      "registry": "pypi",
-      "score": 98,
-      "files": 67,
-      "findings": [
-        {
-          "RuleID": "VX-QUA-105",
-          "Title": "no LICENSE file",
-          "Severity": "low",
-          "File": ".",
-          "Line": 0,
-          "Snippet": "",
-          "Why": "users cannot legally rely on the project"
-        },
-        {
-          "RuleID": "VX-QUA-106",
-          "Title": "no README",
-          "Severity": "low",
-          "File": ".",
-          "Line": 0,
-          "Snippet": "",
-          "Why": "published package ships without usage or intent documentation"
         }
       ]
     }
